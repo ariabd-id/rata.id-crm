@@ -1,0 +1,32 @@
+FROM oven/bun:1.1.34 AS builder
+WORKDIR /app
+
+COPY package.json bun.lockb* ./
+COPY tsconfig*.json nest-cli.json ./
+COPY prisma ./prisma
+COPY apps ./apps
+
+RUN bun install --frozen-lockfile || bun install
+
+# Generate Prisma clients (both schemas)
+RUN bunx prisma generate --schema prisma/auth/schema.prisma || true
+RUN bunx prisma generate --schema prisma/chat/schema.prisma || true
+
+ARG APP_NAME
+RUN bunx nest build ${APP_NAME}
+
+FROM oven/bun:1.1.34 AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY package.json bun.lockb* ./
+RUN bun install --production --frozen-lockfile || bun install --production
+
+# Generate Prisma clients in runner too (needed at runtime)
+COPY --from=builder /app/prisma ./prisma
+RUN bunx prisma generate --schema prisma/auth/schema.prisma || true
+RUN bunx prisma generate --schema prisma/chat/schema.prisma || true
+
+COPY --from=builder /app/dist ./dist
+
+CMD ["bun", "dist/apps/api-gateway/main.js"]
