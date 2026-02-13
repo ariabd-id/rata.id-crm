@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../node_modules/.prisma/chat-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("CHAT_DB_URL")
+}
+
+model ChatRoom {
+  id        String    @id @default(uuid())
+  title     String
+  createdAt DateTime  @default(now())
+  messages  Message[]
+}
+
+model Message {
+  id             String   @id @default(uuid())
+  roomId         String
+  senderId       String
+  content        String
+  attachmentUrl  String?
+  sequence       Int
+  idempotencyKey String   @unique
+  createdAt      DateTime @default(now())
+
+  room ChatRoom @relation(fields: [roomId], references: [id])
+
+  @@index([roomId, sequence])
+}

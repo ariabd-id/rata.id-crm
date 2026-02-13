@@ -1,0 +1,66 @@
+# ===== OS / Editor =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ===== Node / Bun =====
+node_modules/
+**/node_modules/
+bun.lockb
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Build output =====
+dist/
+**/dist/
+build/
+**/build/
+.out/
+**/.out/
+.next/
+**/.next/
+coverage/
+**/coverage/
+.turbo/
+**/.turbo/
+.cache/
+**/.cache/
+
+# ===== Env / Secrets =====
+.env
+.env.*
+!.env.example
+!.envrc.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# ===== Logs =====
+logs/
+*.log
+
+# ===== Docker =====
+**/*-data/
+**/data/
+docker-volumes/
+docker-compose.override.yml
+
+# ===== Prisma =====
+# generated clients (commonly re-generated)
+**/.prisma/
+**/prisma/**/.prisma/
+**/node_modules/.prisma/
+# local db files (if any)
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== Misc =====
+tmp/
+**/tmp/
